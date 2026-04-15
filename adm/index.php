@@ -32,11 +32,11 @@ $load = json_decode(file_get_contents($files), true);
                 <span><?php echo htmlspecialchars($task['text']); ?></span>
 
                 <div class="admin-actions">
-<a class="btn-toggle">
+<a href="toggle.php?id=<?php echo $index; ?>" class="btn-toggle">
     <?php echo $task['done'] ? t('mark_open') : t('mark_done'); ?>
 </a>
 
-<a class="btn-delete">
+<a href="delete.php?id=<?php echo $index; ?>" class="btn-delete">
     <?php echo t('delete'); ?>
 </a>
                 </div>
