@@ -1,0 +1,210 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    padding: 40px;
+}
+
+/* Container für alles */
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Formular (Input + Button nebeneinander) */
+form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+/* Input */
+input {
+    flex: 1;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+/* Button */
+button {
+    padding: 10px 16px;
+    font-size: 16px;
+    border: none;
+    background-color: #2d89ef;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1b5fa7;
+}
+
+/* Liste */
+ul {
+    list-style: none;
+    margin-top: 20px;
+}
+
+/* Aufgaben */
+li {
+    background-color: #f9f9f9;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Text */
+li span {
+    flex: 1;
+}
+
+/* erledigte Aufgaben */
+li.done span {
+    text-decoration: line-through;
+    color: gray;
+    opacity: 0.7;
+}
+
+/* Links im Admin Panel */
+a {
+    text-decoration: none;
+    font-size: 14px;
+    padding: 6px 10px;
+    border-radius: 5px;
+    background-color: #eee;
+    color: #333;
+    transition: 0.2s;
+}
+
+/* Hover Effekt */
+a:hover {
+    background-color: #2d89ef;
+    color: white;
+}
+
+/* Löschen Button (optional optisch hervorheben) */
+a[href*="delete"] {
+    background-color: #ff4d4d;
+    color: white;
+}
+
+a[href*="delete"]:hover {
+    background-color: #cc0000;
+}
+
+/* Toggle Button */
+a[href*="toggle"] {
+    background-color: #28a745;
+    color: white;
+}
+
+a[href*="toggle"]:hover {
+    background-color: #1e7e34;
+}
+
+
+
+
+
+/* ===== ADMIN PANEL ===== */
+
+.admin-title {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.admin-nav {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Admin Liste */
+.admin-list li {
+    background-color: #fff;
+    border-left: 5px solid #2d89ef;
+    transition: 0.2s;
+}
+
+/* Hover Effekt */
+.admin-list li:hover {
+    transform: scale(1.02);
+}
+
+/* erledigte Aufgaben visuell anders */
+.admin-list li.done {
+    border-left: 5px solid #28a745;
+    background-color: #f0f8f2;
+}
+
+/* Buttons Container */
+.admin-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* Toggle Button */
+.btn-toggle {
+    background-color: #28a745;
+    color: white;
+}
+
+.btn-toggle:hover {
+    background-color: #1e7e34;
+}
+
+/* Delete Button */
+.btn-delete {
+    background-color: #ff4d4d;
+    color: white;
+}
+
+.btn-delete:hover {
+    background-color: #cc0000;
+}
+
+/* allgemeine Button-Links */
+.admin-actions a {
+    padding: 6px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+
+
+
+
+/* ===== Sprachumschalter ===== */
+.lang-switch {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+.lang-switch a {
+    margin-left: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}

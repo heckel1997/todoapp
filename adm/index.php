@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../includes/language.php';
 $files = "../tasks.json";
 
 if (!file_exists($files)) {
@@ -14,15 +15,15 @@ $load = json_decode(file_get_contents($files), true);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Panel</title>
-    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../styles/css/adm/styles.css">
 </head>
 <body>
 
 <div class="container">
-    <h1 class="admin-title">Admin Panel</h1>
+<h1 class="admin-title"><?php echo t('admin_title'); ?></h1>
 
     <div class="admin-nav">
-        <a href="../index.php">← Zurück zur App</a>
+<a href="../index.php"><?php echo t('back_to_app'); ?></a>
     </div>
 
     <ul class="admin-list">
@@ -31,13 +32,13 @@ $load = json_decode(file_get_contents($files), true);
                 <span><?php echo htmlspecialchars($task['text']); ?></span>
 
                 <div class="admin-actions">
-                    <a class="btn-toggle" href="toggle.php?id=<?php echo $index; ?>">
-                        <?php echo $task['done'] ? 'Offen machen' : 'Erledigen'; ?>
-                    </a>
+<a class="btn-toggle">
+    <?php echo $task['done'] ? t('mark_open') : t('mark_done'); ?>
+</a>
 
-                    <a class="btn-delete" href="delete.php?id=<?php echo $index; ?>">
-                        Löschen
-                    </a>
+<a class="btn-delete">
+    <?php echo t('delete'); ?>
+</a>
                 </div>
             </li>
         <?php endforeach; ?>

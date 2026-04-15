@@ -1,4 +1,7 @@
 <?php
+
+require_once __DIR__ . '/includes/language.php';
+
 $files = "tasks.json";
 
 if (!file_exists($files)) {
@@ -29,16 +32,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <title>To Do App</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles/css/index/styles.css">
 </head>
 <body>
+    <header>
+<div class="lang-switch">
+    <a href="?lang=de">DE</a>
+    <a href="?lang=en">EN</a>
+</div>
+</header>
 
 <div class="container">
-    <h1>To Do Liste</h1>
+<h1><?php echo t('app_title'); ?></h1>
 
     <form method="POST">
-        <input type="text" name="task" placeholder="Neue Aufgabe hinzufügen">
-        <button type="submit">Hinzufügen</button>
+<input type="text" name="task" placeholder="<?php echo t('task_placeholder'); ?>">
+        <button type="submit"><?php echo t('add_task'); ?></button>
     </form>
 
     <ul>
@@ -49,7 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endforeach; ?>
     </ul>
 
-    <p><a href="adm/index.php">Zum Admin Panel</a></p>
+    <p><a href="adm/index.php"><?php echo t('go_to_admin'); ?></a></p>
 </div>
 
 </body>
